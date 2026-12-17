@@ -1,0 +1,40 @@
+{
+  "_comment": "Capabilities the deal.II executables must implement. Solver team: update this file together with the C++ code. The UI reads it to decide which options to offer when a deal.II backend is selected. See docs/prm-contract.md.",
+  "laplace": {
+    "executable": "laplace_solver",
+    "method": "Continuous Galerkin FEM (deal.II FE_Q), GridGenerator::subdivided_hyper_rectangle",
+    "boundary_types": ["Dirichlet", "Neumann"],
+    "variable_coefficient": true,
+    "fe_degrees": [1, 2, 3],
+    "linear_solvers": ["CG", "GMRES", "Direct"],
+    "preconditioners": ["Identity", "Jacobi", "SSOR"],
+    "adaptive_refinement": true,
+    "max_dofs": 2000000
+  },
+  "heat": {
+    "executable": "heat_solver",
+    "method": "Continuous Galerkin FEM (deal.II FE_Q) + θ-method time stepping",
+    "boundary_types": ["Dirichlet", "Neumann", "Insulated", "Robin"],
+    "variable_coefficient": false,
+    "fe_degrees": [1, 2],
+    "time_methods": ["Backward Euler", "Crank–Nicolson", "θ-method"],
+    "linear_solvers": ["CG", "GMRES", "Direct"],
+    "preconditioners": ["Identity", "Jacobi", "SSOR"],
+    "adaptive_refinement": false,
+    "max_dofs": 1000000,
+    "max_steps": 100000
+  },
+  "navier_stokes": {
+    "executable": "navier_stokes_solver",
+    "method": "Steady incompressible Navier–Stokes, Taylor–Hood Q2/Q1 (FESystem FE_Q(2)^2 × FE_Q(1))",
+    "presets": ["Lid-driven cavity", "Flow past a cylinder"],
+    "boundary_types": ["No-slip wall", "Moving wall", "Inlet", "Outlet (do-nothing)"],
+    "wall_velocity": "any",
+    "nonlinear_methods": ["Newton", "Picard"],
+    "linear_solvers": ["Direct", "GMRES"],
+    "preconditioners": ["None", "Block Schur"],
+    "steady_only": true,
+    "max_cells_per_side": 512,
+    "max_reynolds": 5000
+  }
+}

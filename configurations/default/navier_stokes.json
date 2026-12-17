@@ -1,0 +1,57 @@
+{
+  "Lid-driven cavity — Re 100": {
+    "description": "Unit square cavity, top wall sliding at 1 m/s, ρ = 1 kg/m³, μ = 0.01 Pa·s, so Re = 100. Benchmark data: Ghia, Ghia & Shin (1982).",
+    "name": "Lid-driven cavity Re 100",
+    "preset": "Lid-driven cavity",
+    "domain": {"x0": 0.0, "y0": 0.0, "lx": 1.0, "ly": 1.0, "unit": "m"},
+    "rho": {"value": 1.0, "unit": "kg/m³"},
+    "mu": {"value": 0.01, "unit": "Pa·s"},
+    "bc": {
+      "left": {"type": "No-slip wall"},
+      "right": {"type": "No-slip wall"},
+      "bottom": {"type": "No-slip wall"},
+      "top": {"type": "Moving wall", "ux": 1.0, "uy": 0.0, "unit": "m/s"}
+    },
+    "pressure": {"mode": "Zero mean", "value": 0, "unit": "Pa"},
+    "nonlinear": {"method": "Picard", "max_iter": 300, "tol": 1e-7},
+    "mesh": {"nx": 16, "ny": 16, "refine": 2},
+    "solver": {"solver": "Direct", "preconditioner": "None", "max_iter": 1000, "rtol": 1e-10, "atol": 1e-12}
+  },
+  "Lid-driven cavity — Re 400": {
+    "description": "Same cavity with μ = 0.0025 Pa·s, Re = 400. The primary vortex shifts toward the centre and the bottom-corner vortices grow.",
+    "name": "Lid-driven cavity Re 400",
+    "preset": "Lid-driven cavity",
+    "domain": {"x0": 0.0, "y0": 0.0, "lx": 1.0, "ly": 1.0, "unit": "m"},
+    "rho": {"value": 1.0, "unit": "kg/m³"},
+    "mu": {"value": 0.0025, "unit": "Pa·s"},
+    "bc": {
+      "left": {"type": "No-slip wall"},
+      "right": {"type": "No-slip wall"},
+      "bottom": {"type": "No-slip wall"},
+      "top": {"type": "Moving wall", "ux": 1.0, "uy": 0.0, "unit": "m/s"}
+    },
+    "pressure": {"mode": "Zero mean", "value": 0, "unit": "Pa"},
+    "nonlinear": {"method": "Picard", "max_iter": 500, "tol": 1e-7},
+    "mesh": {"nx": 16, "ny": 16, "refine": 3},
+    "solver": {"solver": "Direct", "preconditioner": "None", "max_iter": 1000, "rtol": 1e-10, "atol": 1e-12}
+  },
+  "Flow past a cylinder — Re 20": {
+    "description": "Channel 2.2 m × 0.41 m with a cylinder of diameter 0.1 m (Schäfer–Turek 2D-1 geometry), uniform inlet. Requires the deal.II solver: the Python stub cannot mesh a cylinder.",
+    "name": "Cylinder Re 20",
+    "preset": "Flow past a cylinder",
+    "domain": {"x0": 0.0, "y0": 0.0, "lx": 2.2, "ly": 0.41, "unit": "m"},
+    "cylinder": {"cx": 0.2, "cy": 0.2, "r": 0.05},
+    "rho": {"value": 1.0, "unit": "kg/m³"},
+    "mu": {"value": 0.001, "unit": "Pa·s"},
+    "bc": {
+      "left": {"type": "Inlet", "ux": 0.2, "uy": 0.0, "unit": "m/s"},
+      "right": {"type": "Outlet (do-nothing)"},
+      "bottom": {"type": "No-slip wall"},
+      "top": {"type": "No-slip wall"}
+    },
+    "pressure": {"mode": "Outlet pressure", "value": 0, "unit": "Pa"},
+    "nonlinear": {"method": "Newton", "max_iter": 50, "tol": 1e-8},
+    "mesh": {"nx": 22, "ny": 4, "refine": 2},
+    "solver": {"solver": "Direct", "preconditioner": "None", "max_iter": 1000, "rtol": 1e-10, "atol": 1e-12}
+  }
+}

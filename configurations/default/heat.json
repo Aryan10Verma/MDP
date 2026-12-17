@@ -1,0 +1,158 @@
+{
+  "Aluminium plate — cooling hot spot": {
+    "description": "A 10 cm aluminium plate starts with a sinusoidal hot spot (up to 400 K) and relaxes toward the 300 K walls. The decay rate of this mode is known analytically: amplitude ∝ exp(−2α(π/L)² t).",
+    "name": "Aluminium plate cooling",
+    "domain": {
+      "x0": 0.0,
+      "y0": 0.0,
+      "lx": 10.0,
+      "ly": 10.0,
+      "unit": "cm"
+    },
+    "rho": {
+      "value": 2700,
+      "unit": "kg/m³"
+    },
+    "cp": {
+      "value": 900,
+      "unit": "J/(kg·K)"
+    },
+    "k": {
+      "value": 205,
+      "unit": "W/(m·K)"
+    },
+    "source": {
+      "mode": "zero",
+      "value": "0",
+      "unit": "W/m³"
+    },
+    "initial": {
+      "mode": "expression",
+      "value": "300 + 100*sin(10*pi*x)*sin(10*pi*y)",
+      "unit": "K"
+    },
+    "bc": {
+      "left": {
+        "type": "Dirichlet",
+        "value": "300",
+        "unit": "K"
+      },
+      "right": {
+        "type": "Dirichlet",
+        "value": "300",
+        "unit": "K"
+      },
+      "bottom": {
+        "type": "Dirichlet",
+        "value": "300",
+        "unit": "K"
+      },
+      "top": {
+        "type": "Dirichlet",
+        "value": "300",
+        "unit": "K"
+      }
+    },
+    "time": {
+      "t0": 0,
+      "t_end": 30,
+      "dt": 0.25,
+      "unit": "s",
+      "method": "Crank–Nicolson",
+      "theta": 0.5,
+      "snapshot_every": 4
+    },
+    "mesh": {
+      "nx": 8,
+      "ny": 8,
+      "refine": 3,
+      "degree": 1
+    },
+    "solver": {
+      "solver": "CG",
+      "preconditioner": "Jacobi",
+      "max_iter": 2000,
+      "rtol": 1e-10,
+      "atol": 1e-12
+    }
+  },
+  "Steel bar — heated edge with convection": {
+    "description": "A steel section initially at 20 °C. The left edge is held at 200 °C, the right edge loses heat to 20 °C air by convection (h = 25 W/m²K), and the top and bottom are insulated.",
+    "name": "Steel heated edge",
+    "domain": {
+      "x0": 0.0,
+      "y0": 0.0,
+      "lx": 5.0,
+      "ly": 2.0,
+      "unit": "cm"
+    },
+    "rho": {
+      "value": 7850,
+      "unit": "kg/m³"
+    },
+    "cp": {
+      "value": 490,
+      "unit": "J/(kg·K)"
+    },
+    "k": {
+      "value": 45,
+      "unit": "W/(m·K)"
+    },
+    "source": {
+      "mode": "zero",
+      "value": "0",
+      "unit": "W/m³"
+    },
+    "initial": {
+      "mode": "uniform",
+      "value": "20",
+      "unit": "°C"
+    },
+    "bc": {
+      "left": {
+        "type": "Dirichlet",
+        "value": "200",
+        "unit": "°C"
+      },
+      "right": {
+        "type": "Robin",
+        "h": {
+          "value": 25,
+          "unit": "W/(m²·K)"
+        },
+        "ambient": {
+          "value": "20",
+          "unit": "°C"
+        }
+      },
+      "bottom": {
+        "type": "Insulated"
+      },
+      "top": {
+        "type": "Insulated"
+      }
+    },
+    "time": {
+      "t0": 0,
+      "t_end": 10,
+      "dt": 0.25,
+      "unit": "min",
+      "method": "Backward Euler",
+      "theta": 1.0,
+      "snapshot_every": 2
+    },
+    "mesh": {
+      "nx": 10,
+      "ny": 4,
+      "refine": 2,
+      "degree": 1
+    },
+    "solver": {
+      "solver": "CG",
+      "preconditioner": "Jacobi",
+      "max_iter": 2000,
+      "rtol": 1e-10,
+      "atol": 1e-12
+    }
+  }
+}

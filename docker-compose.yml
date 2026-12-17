@@ -1,0 +1,14 @@
+services:
+  pdelab:
+    build: .
+    image: pdelab:latest
+    ports:
+      - "8501:8501"
+    environment:
+      PDELAB_RUN_TIMEOUT: "1800"   # seconds before a solver run is stopped
+    volumes:
+      - pdelab-runs:/data/runs      # run workspaces survive container restarts
+    restart: unless-stopped
+
+volumes:
+  pdelab-runs:

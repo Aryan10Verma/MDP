@@ -1,0 +1,182 @@
+{
+  "Poisson — manufactured solution": {
+    "description": "−∇²u = 2π² sin(πx) sin(πy) on the unit square with u = 0 on the boundary. Exact solution u = sin(πx) sin(πy), so the computed field can be checked against it.",
+    "name": "Poisson manufactured solution",
+    "problem": "Poisson",
+    "model": "Generic (dimensionless)",
+    "domain": {
+      "x0": 0.0,
+      "y0": 0.0,
+      "lx": 1.0,
+      "ly": 1.0,
+      "unit": "m"
+    },
+    "coefficient": {
+      "mode": "constant",
+      "value": "1",
+      "unit": "1"
+    },
+    "source": {
+      "mode": "expression",
+      "value": "2*pi^2*sin(pi*x)*sin(pi*y)",
+      "unit": "1"
+    },
+    "bc": {
+      "left": {
+        "type": "Dirichlet",
+        "value": "0",
+        "unit": "1"
+      },
+      "right": {
+        "type": "Dirichlet",
+        "value": "0",
+        "unit": "1"
+      },
+      "bottom": {
+        "type": "Dirichlet",
+        "value": "0",
+        "unit": "1"
+      },
+      "top": {
+        "type": "Dirichlet",
+        "value": "0",
+        "unit": "1"
+      }
+    },
+    "mesh": {
+      "nx": 8,
+      "ny": 8,
+      "refine": 3,
+      "degree": 1,
+      "adaptive": false,
+      "max_refinement": 0
+    },
+    "solver": {
+      "solver": "CG",
+      "preconditioner": "Jacobi",
+      "max_iter": 2000,
+      "rtol": 1e-10,
+      "atol": 1e-14
+    }
+  },
+  "Electrostatics — parallel plates": {
+    "description": "Potential between two electrodes (0 V and 10 V) with insulating top and bottom walls. Laplace equation, constant permittivity.",
+    "name": "Parallel plate potential",
+    "problem": "Laplace",
+    "model": "Electrostatic potential",
+    "domain": {
+      "x0": 0.0,
+      "y0": 0.0,
+      "lx": 4.0,
+      "ly": 2.0,
+      "unit": "cm"
+    },
+    "coefficient": {
+      "mode": "constant",
+      "value": "8.854e-12",
+      "unit": "F/m"
+    },
+    "source": {
+      "mode": "zero",
+      "value": "0",
+      "unit": "C/m³"
+    },
+    "bc": {
+      "left": {
+        "type": "Dirichlet",
+        "value": "0",
+        "unit": "V"
+      },
+      "right": {
+        "type": "Dirichlet",
+        "value": "10",
+        "unit": "V"
+      },
+      "bottom": {
+        "type": "Neumann",
+        "value": "0",
+        "unit": "C/m²"
+      },
+      "top": {
+        "type": "Neumann",
+        "value": "0",
+        "unit": "C/m²"
+      }
+    },
+    "mesh": {
+      "nx": 16,
+      "ny": 8,
+      "refine": 2,
+      "degree": 1,
+      "adaptive": false,
+      "max_refinement": 0
+    },
+    "solver": {
+      "solver": "CG",
+      "preconditioner": "Jacobi",
+      "max_iter": 2000,
+      "rtol": 1e-10,
+      "atol": 1e-30
+    }
+  },
+  "Variable conductivity — heated block": {
+    "description": "Steady heat conduction with conductivity rising across the block and a Gaussian heat source. Left wall held at 20 °C, right wall loses heat by a fixed flux.",
+    "name": "Variable-k heated block",
+    "problem": "Poisson",
+    "model": "Steady heat conduction",
+    "domain": {
+      "x0": 0.0,
+      "y0": 0.0,
+      "lx": 10.0,
+      "ly": 10.0,
+      "unit": "cm"
+    },
+    "coefficient": {
+      "mode": "expression",
+      "value": "1 + 40*x",
+      "unit": "W/(m·K)"
+    },
+    "source": {
+      "mode": "expression",
+      "value": "5e4*exp(-((x-0.05)^2+(y-0.05)^2)/0.0004)",
+      "unit": "W/m³"
+    },
+    "bc": {
+      "left": {
+        "type": "Dirichlet",
+        "value": "20",
+        "unit": "°C"
+      },
+      "right": {
+        "type": "Neumann",
+        "value": "-500",
+        "unit": "W/m²"
+      },
+      "bottom": {
+        "type": "Neumann",
+        "value": "0",
+        "unit": "W/m²"
+      },
+      "top": {
+        "type": "Neumann",
+        "value": "0",
+        "unit": "W/m²"
+      }
+    },
+    "mesh": {
+      "nx": 10,
+      "ny": 10,
+      "refine": 3,
+      "degree": 1,
+      "adaptive": false,
+      "max_refinement": 0
+    },
+    "solver": {
+      "solver": "CG",
+      "preconditioner": "Jacobi",
+      "max_iter": 2000,
+      "rtol": 1e-10,
+      "atol": 1e-14
+    }
+  }
+}

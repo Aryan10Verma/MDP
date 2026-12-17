@@ -1,0 +1,14 @@
+/* Optional light theme (beta). Plot viewports intentionally stay dark for colour-map contrast. */
+:root { --pl-bg:#F3F6FA; --pl-bg2:#FFFFFF; --pl-panel:#FFFFFF; --pl-card:#EEF3F8; --pl-line:#CBD6E2;
+        --pl-white:#0E1E33; --pl-muted:#4A5E74; --pl-cyan:#1B7F98; --pl-blue:#2F62A8; }
+[data-testid="stAppViewContainer"] { background-color: var(--pl-bg); color: var(--pl-white); }
+[data-testid="stAppViewContainer"] p, [data-testid="stAppViewContainer"] li, [data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2, [data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] span, [data-testid="stMarkdownContainer"] { color: var(--pl-white); }
+[data-testid="stSidebar"] { background: #E8EEF5; }
+[data-testid="stSidebar"] * { color: var(--pl-white); }
+.pl-hero { background: linear-gradient(120deg, #FFFFFF, #EAF1F8); }
+.pl-hero h1 { color: var(--pl-white); }
+[data-baseweb="input"] input, [data-baseweb="select"] div { color: var(--pl-white) !important; }
+.katex { color: var(--pl-white); }
+.stButton > button, .stDownloadButton > button { color: var(--pl-white); }

@@ -1,0 +1,6 @@
+build/
+backend/solvers/cpp/build/
+runs/
+**/__pycache__/
+.pytest_cache/
+*.pyc
